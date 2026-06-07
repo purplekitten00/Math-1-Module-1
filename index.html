@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 Count Your Way to 50! 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4FC3F7;
+    --sun: #FFD54F;
+    --grass: #66BB6A;
+    --coral: #FF7043;
+    --purple: #AB47BC;
+    --mint: #26C6DA;
+    --white: #FFFDE7;
+    --ink: #1A237E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #e0f7fa 0%, #f3e5f5 50%, #fff9c4 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating background shapes */
+  .bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.12;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  .bg-blob:nth-child(1) { width: 300px; height: 300px; background: var(--sky); top: -80px; left: -80px; animation-delay: 0s; }
+  .bg-blob:nth-child(2) { width: 200px; height: 200px; background: var(--coral); bottom: 10%; right: -60px; animation-delay: 2s; }
+  .bg-blob:nth-child(3) { width: 150px; height: 150px; background: var(--purple); top: 40%; left: -40px; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+  }
+
+  .star-deco {
+    font-size: 2rem;
+    display: inline-block;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--ink);
+    text-shadow: 4px 4px 0 rgba(255,213,79,0.6);
+    line-height: 1.1;
+    margin: 10px 0;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #5c35a0;
+    letter-spacing: 0.5px;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+  .progress-label {
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.6);
+    border-radius: 30px;
+    height: 18px;
+    border: 3px solid var(--ink);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD54F, #FF7043);
+    border-radius: 30px;
+    transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+    width: 0%;
+  }
+
+  /* Lesson Tabs */
+  .lesson-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    border: 3px solid var(--ink);
+    border-radius: 50px;
+    cursor: pointer;
+    background: white;
+    color: var(--ink);
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .tab-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .tab-btn.done { background: var(--grass); color: white; border-color: #388E3C; box-shadow: 4px 4px 0 #388E3C; }
+
+  /* Lesson Panel */
+  .lesson-panel {
+    display: none;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    animation: slideIn 0.4s ease;
+  }
+  .lesson-panel.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: 24px;
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    border: 2px solid var(--ink);
+  }
+  .badge-blue { background: #B3E5FC; }
+  .badge-orange { background: #FFE0B2; }
+  .badge-purple { background: #E1BEE7; }
+
+  .objective-box {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border-radius: 16px;
+    padding: 16px 20px;
+    border-left: 6px solid var(--grass);
+    font-weight: 700;
+    color: #1B5E20;
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  /* Steps */
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--sun);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .step-content { flex: 1; padding-top: 6px; font-size: 0.98rem; color: #333; line-height: 1.6; }
+
+  /* Break box */
+  .break-box {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border-radius: 16px;
+    padding: 14px 20px;
+    border: 2px dashed var(--coral);
+    text-align: center;
+    font-weight: 800;
+    color: #BF360C;
+    margin: 16px 0;
+    font-size: 1rem;
+  }
+
+  /* INTERACTIVE GAMES */
+
+  /* Game: Counting Clicker */
+  .game-area {
+    background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    border: 2px dashed #7C4DFF;
+  }
+  .game-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--purple);
+    margin-bottom: 16px;
+  }
+
+  .counter-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 5rem;
+    color: var(--ink);
+    line-height: 1;
+    margin: 10px 0;
+    transition: transform 0.1s;
+  }
+  .counter-display.pop { transform: scale(1.2); }
+
+  .target-display {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  .target-display span { color: var(--coral); font-size: 1.3rem; }
+
+  .count-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    padding: 16px 40px;
+    background: var(--coral);
+    color: white;
+    border: 3px solid var(--ink);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: all 0.1s;
+    margin: 6px;
+  }
+  .count-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+  .count-btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--ink); }
+
+  .reset-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 10px 24px;
+    background: white;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: all 0.1s;
+    margin: 6px;
+  }
+  .reset-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+
+  /* Dot grid */
+  .dot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 400px;
+    margin: 16px auto;
+    min-height: 60px;
+  }
+  .dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: #eee;
+    transition: background 0.2s, transform 0.1s;
+    animation: popIn 0.3s ease;
+  }
+  .dot.filled {
+    background: var(--sun);
+    transform: scale(1.1);
+  }
+  .dot.ten { background: #FF7043; border-color: #BF360C; }
+
+  @keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  /* Number Path Game */
+  .number-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  .path-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 3px 3px 0 var(--ink);
+    position: relative;
+  }
+  .path-box.revealed {
+    background: var(--sky);
+    animation: revealPop 0.3s ease;
+  }
+  .path-box.ten-mark { background: var(--sun); }
+  .path-box.twenty-mark { background: #CE93D8; }
+  .path-box.thirty-mark { background: #80DEEA; }
+  .path-box.forty-mark { background: #A5D6A7; }
+  .path-box.fifty-mark { background: #FF8A65; color: white; }
+  .path-box.hidden-num { color: transparent; user-select: none; }
+  .path-box.hidden-num::after { content: '?'; color: #aaa; position: absolute; }
+  .path-box.hidden-num:hover { transform: scale(1.1); }
+
+  @keyframes revealPop {
+    0% { transform: scale(0.5) rotate(-10deg); }
+    70% { transform: scale(1.15) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* Win message */
+  .win-msg {
+    display: none;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--grass);
+    text-align: center;
+    padding: 16px;
+    animation: bounceIn 0.5s ease;
+  }
+  .win-msg.show { display: block; }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall 2s ease-in forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Scavenger Hunt draw area */
+  .draw-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    max-width: 360px;
+    margin: 12px auto;
+  }
+  .draw-circle {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .draw-circle.drawn {
+    background: var(--coral);
+    border-color: #BF360C;
+    transform: scale(0.9);
+  }
+
+  /* Materials */
+  .materials-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .material-chip {
+    background: #FFF9C4;
+    border: 2px solid #F9A825;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #5c3d02;
+  }
+
+  /* Section header */
+  .section-header {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    color: white;
+    background: var(--ink);
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Stars earned */
+  .stars-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0 6px;
+  }
+  .star-icon {
+    font-size: 2rem;
+    filter: grayscale(1) opacity(0.3);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .star-icon.earned {
+    filter: none;
+    animation: starPop 0.4s ease;
+  }
+  @keyframes starPop {
+    0% { transform: scale(0) rotate(-30deg); }
+    70% { transform: scale(1.3) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .complete-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    padding: 14px 32px;
+    background: var(--grass);
+    color: white;
+    border: 3px solid #2E7D32;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #2E7D32;
+    display: block;
+    margin: 20px auto 0;
+    transition: all 0.2s;
+  }
+  .complete-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #2E7D32; }
+  .complete-btn:disabled { background: #ccc; border-color: #999; box-shadow: 3px 3px 0 #999; cursor: default; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .path-box { width: 36px; height: 36px; font-size: 0.9rem; }
+    .counter-display { font-size: 4rem; }
+    .draw-grid { grid-template-columns: repeat(10, 1fr); max-width: 280px; }
+  }
+
+  .vocab-box {
+    background: linear-gradient(135deg, #EDE7F6, #D1C4E9);
+    border-radius: 14px;
+    padding: 14px 18px;
+    border-left: 5px solid var(--purple);
+    margin: 14px 0;
+    font-size: 0.97rem;
+    color: #311B92;
+  }
+  .vocab-box strong { font-size: 1.05rem; display: block; margin-bottom: 4px; }
+
+  /* L3 group display */
+  .groups-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 10px 0;
+  }
+  .group-cup {
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 60px;
+    font-family: 'Fredoka One', cursive;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: all 0.3s;
+  }
+  .group-cup .cup-count { font-size: 1.5rem; color: var(--coral); }
+  .group-cup .cup-label { font-size: 0.75rem; color: #666; font-family: 'Nunito', sans-serif; font-weight: 700; }
+  .group-cup.full { background: #FFF9C4; }
+</style>
+</head>
+<body>
+
+<div class="bg-blob"></div>
+<div class="bg-blob"></div>
+<div class="bg-blob"></div>
+
+<header>
+  <div>
+    <span class="star-deco">⭐</span>
+    <h1>Count Your Way to 50!</h1>
+    <span class="star-deco" style="animation-direction:reverse">⭐</span>
+  </div>
+  <p class="subtitle">Unit 1 · Module 1 · Grade 1 Math Adventure</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label" id="progress-label">Progress: 0 / 3 Lessons Complete</div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-bar"></div>
+  </div>
+</div>
+
+<div class="lesson-tabs">
+  <button class="tab-btn active" onclick="showLesson(1)">📘 Lesson 1<br><small>Count to 20</small></button>
+  <button class="tab-btn" onclick="showLesson(2)">📘 Lesson 2<br><small>Count to 35</small></button>
+  <button class="tab-btn" onclick="showLesson(3)">📘 Lesson 3<br><small>Count to 50</small></button>
+</div>
+
+<!-- ═══════════════════════════════ LESSON 1 ═══════════════════════════════ -->
+<div class="lesson-panel active" id="lesson-1">
+
+  <div class="card">
+    <div class="badge badge-blue">Lesson 1 · Unit 1 / Module 1</div>
+    <br><br>
+    <div class="objective-box">
+      🎯 <strong>Goal:</strong> Count objects up to 20 by touching each item as you say the number!
+    </div>
+    <div class="card-title">🛍️ What You'll Need</div>
+    <div class="materials-list">
+      <span class="material-chip">🥄 Spoons</span>
+      <span class="material-chip">🪙 Coins</span>
+      <span class="material-chip">🧦 Socks</span>
+      <span class="material-chip">🥣 Cereal pieces</span>
+      <span class="material-chip">📄 Paper & pencil</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🕒 Part 1 — Warm-Up & Learning</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>Fluency Warm-Up (5 min):</strong> Find a partner (or a stuffed animal!). Count out loud together from 1 to 20 while clapping on every number. 👏</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>The Big Idea:</strong> When we count, we must touch exactly one object for every one number we say. If we skip a touch or say a number too fast, our total will be wrong!</div>
+    </div>
+    <div class="vocab-box">
+      <strong>📖 Vocabulary Word</strong>
+      <em>One-to-one correspondence</em> — touching exactly <u>one thing</u> for every <u>one number</u> spoken.
+    </div>
+    <div class="break-box">🛑 OPTIONAL BREAK — Stand up and do 10 jumping jacks! 🤸</div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🎮 Part 2 — Practice Games</div>
+
+    <!-- GAME 1A: Tap & Count -->
+    <div class="game-area" style="margin-bottom: 20px;">
+      <div class="game-title">🖐️ Tap & Count — One-to-One!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:12px;">Your helper picks a target. Tap the button once for each item — one tap = one object!</p>
+      <div class="target-display">Count to: <span id="l1-target">15</span></div>
+      <div class="counter-display" id="l1-counter">0</div>
+      <div class="dot-grid" id="l1-dots"></div>
+      <div class="win-msg" id="l1-win">🎉 Amazing! You counted to <span id="l1-target-win"></span>!</div>
+      <br>
+      <button class="count-btn" onclick="tapCount('l1')">👆 TAP!</button>
+      <button class="reset-btn" onclick="resetCount('l1')">🔄 Reset</button>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="reset-btn" onclick="setTarget('l1', 5)">Target: 5</button>
+        <button class="reset-btn" onclick="setTarget('l1', 10)">Target: 10</button>
+        <button class="reset-btn" onclick="setTarget('l1', 15)">Target: 15</button>
+        <button class="reset-btn" onclick="setTarget('l1', 20)">Target: 20</button>
+      </div>
+    </div>
+
+    <!-- GAME 1B: Kitchen Draw -->
+    <div class="game-area">
+      <div class="game-title">🍳 Kitchen Scavenger Hunt — Draw Your 20!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:12px;">Go find 20 items! Then click each circle below to "draw" them. Write 20 at the end!</p>
+      <div class="draw-grid" id="draw-grid-20"></div>
+      <div style="margin-top:12px; font-family:'Fredoka One', cursive; font-size:1.2rem; color:#555;">
+        Clicked: <span id="drawn-count" style="color:var(--coral); font-size:1.5rem;">0</span> / 20
+      </div>
+      <div class="win-msg" id="draw-win">✏️ You drew all 20! Write the number 20 on your paper! 🌟</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💬 Debrief Question</div>
+    <p style="font-size:1.05rem;">Tell someone at home:</p>
+    <p style="font-size:1.1rem; font-weight:700; color:var(--purple); margin-top:8px;">"Why is it important to physically touch or move an object while we count it?"</p>
+    <br>
+    <div class="stars-row" id="l1-stars">
+      <span class="star-icon" id="l1-s1">⭐</span>
+      <span class="star-icon" id="l1-s2">⭐</span>
+      <span class="star-icon" id="l1-s3">⭐</span>
+    </div>
+    <button class="complete-btn" id="l1-complete" onclick="completeLesson(1)">✅ Mark Lesson 1 Complete!</button>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════ LESSON 2 ═══════════════════════════════ -->
+<div class="lesson-panel" id="lesson-2">
+
+  <div class="card">
+    <div class="badge badge-orange">Lesson 2 · Unit 1 / Module 1</div>
+    <br><br>
+    <div class="objective-box">
+      🎯 <strong>Goal:</strong> Count forward from 1 to 35 using a linear counting path!
+    </div>
+    <div class="card-title">🛍️ What You'll Need</div>
+    <div class="materials-list">
+      <span class="material-chip">🫘 Beans</span>
+      <span class="material-chip">🔘 Buttons</span>
+      <span class="material-chip">🧱 Blocks / LEGOs</span>
+      <span class="material-chip">📄 Paper & markers</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🕒 Part 1 — Warm-Up & Learning</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>Popcorn Counting! (5 min):</strong> Squat down low. Every time you say a number (1 to 20), jump up like a piece of popcorn! 🍿 Then squat back down for the next number.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>The Big Idea:</strong> Numbers always follow the exact same order. Today, we push past 20! Notice how the pattern repeats: 21, 22, 23… just like 11, 12, 13!</div>
+    </div>
+    <div class="break-box">🛑 OPTIONAL BREAK — Run to a window and back as fast as you can! 🏃</div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🎮 Part 2 — Number Path Adventure</div>
+
+    <div class="game-area">
+      <div class="game-title">🗺️ Reveal the Number Path!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:12px;">Tap on each box in order from 1 to 30 to reveal the number! Can you get them all?</p>
+      <div class="number-path" id="number-path-30"></div>
+      <div class="win-msg" id="path-win">🎉 You revealed the whole path! Numbers never stop! 🚀</div>
+      <button class="reset-btn" style="margin-top:12px;" onclick="resetPath()">🔄 Reset Path</button>
+    </div>
+
+    <br>
+
+    <!-- Counting to 35 clicker -->
+    <div class="game-area">
+      <div class="game-title">⚡ Count Your 35 Items!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:12px;">Line up your 35 items in rows of 10. Tap once for each item you count!</p>
+      <div class="target-display">Target: <span style="color:var(--coral); font-size:1.3rem;">35</span></div>
+      <div class="counter-display" id="l2-counter">0</div>
+      <div class="dot-grid" id="l2-dots"></div>
+      <div class="win-msg" id="l2-win">🥳 You counted all 35! You went past 20! 🌈</div>
+      <br>
+      <button class="count-btn" onclick="tapCount('l2')">👆 TAP!</button>
+      <button class="reset-btn" onclick="resetCount('l2')">🔄 Reset</button>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-title">💬 Debrief Question</div>
+    <p style="font-size:1.05rem;">Think about today — which part felt trickier?</p>
+    <div style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap;">
+      <button class="reset-btn" id="q-teen" onclick="pickAnswer('teen')" style="font-size:1rem; padding:12px 20px;">😬 Teen numbers<br><small>(13, 14, 15…)</small></button>
+      <button class="reset-btn" id="q-twenty" onclick="pickAnswer('twenty')" style="font-size:1rem; padding:12px 20px;">😅 Twenty numbers<br><small>(21, 22, 23…)</small></button>
+      <button class="reset-btn" id="q-both" onclick="pickAnswer('both')" style="font-size:1rem; padding:12px 20px;">🤯 Both were tricky!</button>
+      <button class="reset-btn" id="q-easy" onclick="pickAnswer('easy')" style="font-size:1rem; padding:12px 20px;">😎 I got this!</button>
+    </div>
+    <div id="answer-response" style="margin-top:12px; font-weight:700; color:var(--purple); display:none; font-size:1.05rem;"></div>
+    <br>
+    <div class="stars-row" id="l2-stars">
+      <span class="star-icon" id="l2-s1">⭐</span>
+      <span class="star-icon" id="l2-s2">⭐</span>
+      <span class="star-icon" id="l2-s3">⭐</span>
+    </div>
+    <button class="complete-btn" id="l2-complete" onclick="completeLesson(2)">✅ Mark Lesson 2 Complete!</button>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════ LESSON 3 ═══════════════════════════════ -->
+<div class="lesson-panel" id="lesson-3">
+
+  <div class="card">
+    <div class="badge badge-purple">Lesson 3 · Unit 1 / Module 1</div>
+    <br><br>
+    <div class="objective-box">
+      🎯 <strong>Goal:</strong> Count a large set of objects up to 50 and write the matching numeral!
+    </div>
+    <div class="card-title">🛍️ What You'll Need</div>
+    <div class="materials-list">
+      <span class="material-chip">🪙 50 Pennies</span>
+      <span class="material-chip">🚗 Toy cars</span>
+      <span class="material-chip">🖍️ Crayons</span>
+      <span class="material-chip">🌿 Blades of grass</span>
+      <span class="material-chip">📄 Paper & bold marker</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🕒 Part 1 — Warm-Up & Learning</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>March & Count! (5 min):</strong> Start at number 20 and count forward to 40 as fast as you can while marching in place! 🪖 Left foot, right foot, keep counting!</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>The Big Idea:</strong> When we have a huge pile (like 50!), it's easy to make mistakes. <strong>Grouping into tens</strong> makes it manageable! Counting 10, 20, 30, 40, 50 is our math shortcut!</div>
+    </div>
+    <div class="break-box">🛑 OPTIONAL BREAK — Balance on one foot for 30 seconds! 🦩</div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">🎮 Part 2 — The Big 50 Challenge</div>
+
+    <!-- Count to 50 with grouping -->
+    <div class="game-area" style="margin-bottom:20px;">
+      <div class="game-title">🪣 Group into Tens — Count to 50!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:12px;">Tap for each item you count. Every 10 items automatically goes into a cup! Watch the groups fill up!</p>
+      <div class="counter-display" id="l3-counter">0</div>
+      <div class="groups-display" id="l3-groups">
+        <div class="group-cup" id="g1"><div class="cup-count" id="g1-count">0</div><div class="cup-label">Cup 1</div></div>
+        <div class="group-cup" id="g2"><div class="cup-count" id="g2-count">0</div><div class="cup-label">Cup 2</div></div>
+        <div class="group-cup" id="g3"><div class="cup-count" id="g3-count">0</div><div class="cup-label">Cup 3</div></div>
+        <div class="group-cup" id="g4"><div class="cup-count" id="g4-count">0</div><div class="cup-label">Cup 4</div></div>
+        <div class="group-cup" id="g5"><div class="cup-count" id="g5-count">0</div><div class="cup-label">Cup 5</div></div>
+      </div>
+      <div class="dot-grid" id="l3-dots"></div>
+      <div class="win-msg" id="l3-win">🏆 FIFTY! You are a counting superstar! 🌟🌟🌟</div>
+      <br>
+      <button class="count-btn" onclick="tapCount('l3')">👆 TAP!</button>
+      <button class="reset-btn" onclick="resetCount('l3')">🔄 Reset</button>
+    </div>
+
+    <!-- Skip count by tens -->
+    <div class="game-area">
+      <div class="game-title">🚀 Skip Count by Tens!</div>
+      <p style="font-size:0.95rem; color:#555; margin-bottom:14px;">Tap the cups in order — 10, 20, 30, 40, 50 — to practice our shortcut!</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;" id="skip-count-btns">
+        <button class="count-btn" style="font-size:1.3rem; padding:14px 20px;" onclick="skipTap(10)" id="sk10">10</button>
+        <button class="count-btn" style="font-size:1.3rem; padding:14px 20px; background:#AB47BC;" onclick="skipTap(20)" id="sk20">20</button>
+        <button class="count-btn" style="font-size:1.3rem; padding:14px 20px; background:#26C6DA;" onclick="skipTap(30)" id="sk30">30</button>
+        <button class="count-btn" style="font-size:1.3rem; padding:14px 20px; background:#66BB6A;" onclick="skipTap(40)" id="sk40">40</button>
+        <button class="count-btn" style="font-size:1.3rem; padding:14px 20px; background:#FFD54F; color:#1A237E;" onclick="skipTap(50)" id="sk50">50</button>
+      </div>
+      <div style="font-family:'Fredoka One',cursive; font-size:2rem; color:var(--ink); margin:12px 0;" id="skip-display">?</div>
+      <div class="win-msg" id="skip-win">🎵 10, 20, 30, 40, 50 — You've got the rhythm! 🎵</div>
+      <button class="reset-btn" onclick="resetSkip()" style="margin-top:8px;">🔄 Try Again</button>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-title">💬 Debrief Question</div>
+    <p style="font-size:1.1rem; font-weight:700; color:var(--purple);">You counted all the way to 50! What number comes right after 50?</p>
+    <p style="margin-top:6px; color:#555;">(Hint: It follows the same pattern as 21, 31, and 41!)</p>
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <button class="reset-btn" style="font-size:1.1rem; padding:12px 20px;" onclick="guessAfter50(49)">49</button>
+      <button class="reset-btn" style="font-size:1.1rem; padding:12px 20px;" onclick="guessAfter50(50)">50</button>
+      <button class="reset-btn" style="font-size:1.1rem; padding:12px 20px;" onclick="guessAfter50(51)">51</button>
+      <button class="reset-btn" style="font-size:1.1rem; padding:12px 20px;" onclick="guessAfter50(100)">100</button>
+    </div>
+    <div id="guess-response" style="margin-top:12px; font-weight:700; font-size:1.1rem; display:none;"></div>
+    <br>
+    <div class="stars-row" id="l3-stars">
+      <span class="star-icon" id="l3-s1">⭐</span>
+      <span class="star-icon" id="l3-s2">⭐</span>
+      <span class="star-icon" id="l3-s3">⭐</span>
+    </div>
+    <button class="complete-btn" id="l3-complete" onclick="completeLesson(3)">✅ Mark Lesson 3 Complete!</button>
+  </div>
+
+</div>
+
+<script>
+// ═══════ STATE ═══════
+const state = {
+  l1: { count: 0, target: 15 },
+  l2: { count: 0, target: 35 },
+  l3: { count: 0, target: 50 },
+  completed: [false, false, false],
+  drawn: 0,
+  pathNext: 1,
+  skipNext: 10
+};
+
+// ═══════ TABS ═══════
+function showLesson(n) {
+  document.querySelectorAll('.lesson-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('lesson-' + n).classList.add('active');
+  document.querySelectorAll('.tab-btn')[n-1].classList.add('active');
+}
+
+// ═══════ TAP & COUNT ═══════
+function tapCount(id) {
+  const s = state[id];
+  const target = s.target;
+  if (s.count >= target) return;
+  s.count++;
+  updateCounterDisplay(id);
+
+  // Pop animation
+  const el = document.getElementById(id + '-counter');
+  el.classList.add('pop');
+  setTimeout(() => el.classList.remove('pop'), 120);
+
+  // Update dots
+  updateDots(id);
+
+  // L3 groups
+  if (id === 'l3') updateGroups();
+
+  // Win check
+  if (s.count === target) {
+    showWin(id);
+  }
+}
+
+function updateCounterDisplay(id) {
+  document.getElementById(id + '-counter').textContent = state[id].count;
+}
+
+function updateDots(id) {
+  const count = state[id].count;
+  const target = state[id].target;
+  const grid = document.getElementById(id + '-dots');
+  grid.innerHTML = '';
+  for (let i = 1; i <= target; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    if (i <= count) {
+      d.classList.add(i % 10 === 0 ? 'ten' : 'filled');
+    }
+    grid.appendChild(d);
+  }
+}
+
+function showWin(id) {
+  const winEl = document.getElementById(id + '-win');
+  if (id === 'l1') {
+    document.getElementById('l1-target-win').textContent = state.l1.target;
+  }
+  winEl.classList.add('show');
+  launchConfetti();
+  earnStars(id);
+}
+
+function resetCount(id) {
+  state[id].count = 0;
+  updateCounterDisplay(id);
+  updateDots(id);
+  document.getElementById(id + '-win').classList.remove('show');
+  if (id === 'l3') {
+    updateGroups();
+    // reset cups
+    for(let i=1;i<=5;i++){
+      document.getElementById('g'+i+'-count').textContent = 0;
+      document.getElementById('g'+i).classList.remove('full');
+    }
+  }
+}
+
+function setTarget(id, n) {
+  state[id].target = n;
+  document.getElementById('l1-target').textContent = n;
+  resetCount(id);
+}
+
+// ═══════ GROUPS (L3) ═══════
+function updateGroups() {
+  const count = state.l3.count;
+  for (let i = 1; i <= 5; i++) {
+    const groupFill = Math.min(count - (i-1)*10, 10);
+    const val = Math.max(0, groupFill);
+    document.getElementById('g'+i+'-count').textContent = val;
+    if (val >= 10) document.getElementById('g'+i).classList.add('full');
+    else document.getElementById('g'+i).classList.remove('full');
+  }
+}
+
+// ═══════ DRAW GRID (L1) ═══════
+function buildDrawGrid() {
+  const grid = document.getElementById('draw-grid-20');
+  for (let i = 0; i < 20; i++) {
+    const c = document.createElement('div');
+    c.className = 'draw-circle';
+    c.onclick = () => toggleDraw(c);
+    grid.appendChild(c);
+  }
+}
+
+function toggleDraw(el) {
+  if (el.classList.contains('drawn')) {
+    el.classList.remove('drawn');
+    state.drawn--;
+  } else {
+    el.classList.add('drawn');
+    state.drawn++;
+  }
+  document.getElementById('drawn-count').textContent = state.drawn;
+  if (state.drawn === 20) {
+    document.getElementById('draw-win').classList.add('show');
+    launchConfetti();
+  } else {
+    document.getElementById('draw-win').classList.remove('show');
+  }
+}
+
+// ═══════ NUMBER PATH (L2) ═══════
+function buildPath() {
+  const container = document.getElementById('number-path-30');
+  for (let i = 1; i <= 30; i++) {
+    const box = document.createElement('div');
+    box.className = 'path-box hidden-num';
+    box.dataset.num = i;
+    box.id = 'pb-' + i;
+    box.textContent = i;
+    if (i % 10 === 0) box.classList.add(i === 10 ? 'ten-mark' : i === 20 ? 'twenty-mark' : 'thirty-mark');
+    box.onclick = () => revealPath(i, box);
+    container.appendChild(box);
+  }
+}
+
+function revealPath(n, box) {
+  if (n !== state.pathNext) {
+    box.style.background = '#ffcdd2';
+    setTimeout(() => box.style.background = '', 300);
+    return;
+  }
+  box.classList.remove('hidden-num');
+  box.classList.add('revealed');
+  if (n % 10 === 0) box.classList.add(n === 10 ? 'ten-mark' : n === 20 ? 'twenty-mark' : 'thirty-mark');
+  state.pathNext++;
+  if (state.pathNext > 30) {
+    document.getElementById('path-win').classList.add('show');
+    launchConfetti();
+  }
+}
+
+function resetPath() {
+  state.pathNext = 1;
+  document.getElementById('path-win').classList.remove('show');
+  document.querySelectorAll('.path-box').forEach(b => {
+    b.classList.remove('revealed');
+    b.classList.add('hidden-num');
+    b.style.background = '';
+  });
+}
+
+// ═══════ SKIP COUNT (L3) ═══════
+function skipTap(n) {
+  if (n !== state.skipNext) {
+    document.getElementById('skip-display').textContent = '❌ Try ' + state.skipNext + ' next!';
+    return;
+  }
+  document.getElementById('skip-display').textContent = n + ' ✔️';
+  document.getElementById('sk' + n).style.opacity = '0.4';
+  state.skipNext += 10;
+  if (state.skipNext > 50) {
+    document.getElementById('skip-win').classList.add('show');
+    launchConfetti();
+  }
+}
+
+function resetSkip() {
+  state.skipNext = 10;
+  document.getElementById('skip-display').textContent = '?';
+  document.getElementById('skip-win').classList.remove('show');
+  [10,20,30,40,50].forEach(n => document.getElementById('sk'+n).style.opacity = '1');
+}
+
+// ═══════ L2 Answer picker ═══════
+function pickAnswer(type) {
+  const msgs = {
+    teen: "That's totally normal! Teen numbers are sneaky — 13 and 14 are easy to mix up! 💪",
+    twenty: "Great self-awareness! The 20s have the same pattern though — you've got this! 🌟",
+    both: "That's brave to admit! Practice makes perfect — you'll nail it soon! 🚀",
+    easy: "WOW! You're a counting superstar! Let's keep going! ⭐"
+  };
+  const el = document.getElementById('answer-response');
+  el.textContent = msgs[type];
+  el.style.display = 'block';
+  ['teen','twenty','both','easy'].forEach(t => {
+    document.getElementById('q-'+t).style.border = '2px solid #ccc';
+  });
+  document.getElementById('q-'+type).style.border = '3px solid var(--purple)';
+}
+
+// ═══════ Guess after 50 (L3) ═══════
+function guessAfter50(n) {
+  const el = document.getElementById('guess-response');
+  if (n === 51) {
+    el.textContent = '🎉 YES! 51! Just like 21 comes after 20, 51 comes after 50! You are SO smart!';
+    el.style.color = 'var(--grass)';
+    launchConfetti();
+  } else {
+    el.textContent = '🤔 Not quite! Think about what comes after 20… after 30… after 40…';
+    el.style.color = 'var(--coral)';
+  }
+  el.style.display = 'block';
+}
+
+// ═══════ Stars ═══════
+function earnStars(id) {
+  const prefix = id;
+  setTimeout(() => { document.getElementById(prefix+'-s1').classList.add('earned'); }, 100);
+  setTimeout(() => { document.getElementById(prefix+'-s2').classList.add('earned'); }, 400);
+  setTimeout(() => { document.getElementById(prefix+'-s3').classList.add('earned'); }, 700);
+}
+
+// ═══════ Complete lesson ═══════
+function completeLesson(n) {
+  state.completed[n-1] = true;
+  const btn = document.getElementById('l'+n+'-complete');
+  btn.textContent = '✅ Lesson ' + n + ' Done!';
+  btn.disabled = true;
+
+  // Update tab
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs[n-1].classList.add('done');
+  tabs[n-1].innerHTML = '✅ Lesson ' + n + '<br><small>Complete!</small>';
+
+  // Earn stars
+  earnStars('l'+n);
+
+  // Update progress
+  const count = state.completed.filter(Boolean).length;
+  document.getElementById('progress-bar').style.width = (count/3*100) + '%';
+  document.getElementById('progress-label').textContent = 'Progress: ' + count + ' / 3 Lessons Complete';
+
+  launchConfetti();
+
+  // If all done
+  if (count === 3) {
+    setTimeout(() => {
+      alert('🏆 YOU DID IT! All 3 lessons complete! You can count all the way to 50! Keep going — what comes next?! 🚀');
+    }, 600);
+  }
+}
+
+// ═══════ Confetti ═══════
+function launchConfetti() {
+  const colors = ['#FFD54F','#FF7043','#AB47BC','#4FC3F7','#66BB6A','#FF8A65'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left: ${Math.random()*100}vw;
+      top: -10px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius: ${Math.random()>0.5?'50%':'2px'};
+      animation-duration: ${1.2 + Math.random()*1.2}s;
+      animation-delay: ${Math.random()*0.4}s;
+      width: ${8+Math.random()*10}px;
+      height: ${8+Math.random()*10}px;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
+  }
+}
+
+// ═══════ INIT ═══════
+buildDrawGrid();
+buildPath();
+updateDots('l1');
+updateDots('l2');
+updateDots('l3');
+</script>
+</body>
+</html>
